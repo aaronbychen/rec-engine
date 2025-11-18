@@ -1,0 +1,11 @@
+models:
+  recall:
+    1.0:
+      defaultVersion: true
+      marName: recall.mar
+      runtime: python
+      minWorkers: 1
+      maxWorkers: 2
+      batchSize: 1
+      responseTimeout: 60
+

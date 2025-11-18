@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: torchserve
+  namespace: rec-engine
+  labels:
+    app: torchserve
+spec:
+  selector:
+    app: torchserve
+  ports:
+    - name: inference
+      port: 8085
+      targetPort: 8085
+    - name: management
+      port: 8081
+      targetPort: 8081
+    - name: metrics
+      port: 8082
+      targetPort: 8082
+

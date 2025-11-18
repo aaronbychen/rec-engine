@@ -1,0 +1,13 @@
+project: rec_engine
+registry: ../data/feature_registry.db
+provider: local
+offline_store:
+  type: file
+  path: ../data/offline_store
+online_store:
+  type: redis
+  host: localhost
+  port: 6379
+  db: 0
+entity_key_serialization_version: 2
+

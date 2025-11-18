@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feature-join
+  namespace: rec-engine
+  labels:
+    app: feature-join
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: feature-join
+  template:
+    metadata:
+      labels:
+        app: feature-join
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/your-org/rec-engine-api:latest
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "src.services.feature_join_service:app", "--host", "0.0.0.0", "--port", "8000"]
+          env:
+            - name: RANKER_FEATURE_METADATA
+              value: /artifacts/ranker/feature_metadata.json
+            - name: FEAST_REPO_PATH
+              value: /workspace/feature_store
+          ports:
+            - containerPort: 8000
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          volumeMounts:
+            - name: artifacts
+              mountPath: /artifacts
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: rec-engine-artifacts
+

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: feature-join
+  namespace: rec-engine
+  labels:
+    app: feature-join
+spec:
+  selector:
+    app: feature-join
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+

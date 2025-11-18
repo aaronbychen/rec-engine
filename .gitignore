@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# Artifacts and data
+artifacts/
+data/delta/
+data/checkpoints/
+*.pt
+*.pth
+*.index
+*.mar
+*.json
+!requirements.txt
+!config/*.yaml
+!config/*.json
+!feature_store/*.yaml
+!deploy/**/*.yaml
+
+# Model artifacts (keep structure but ignore large files)
+artifacts/**/*.pt
+artifacts/**/*.pth
+artifacts/**/*.index
+artifacts/**/*.json
+!artifacts/**/README.md
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+

@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: rec-engine
+  namespace: rec-engine
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: torchserve
+  namespaceSelector:
+    matchNames:
+      - rec-engine
+  endpoints:
+    - port: metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: feature-join
+  namespace: rec-engine
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: feature-join
+  namespaceSelector:
+    matchNames:
+      - rec-engine
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+

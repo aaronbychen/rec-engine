@@ -1,0 +1,20 @@
+data:
+  clickstream_delta: data/delta/clickstream
+  session_features_delta: data/delta/session_features
+  user_profile_delta: data/delta/user_profile
+  catalog_delta: data/delta/catalog
+  negative_ratio: 3
+model:
+  max_depth: 6
+  learning_rate: 0.1
+  n_estimators: 200
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  reg_alpha: 0.0
+  tree_method: hist
+  seed: 42
+output:
+  model_path: artifacts/ranker/xgb_ranker.json
+  feature_metadata: artifacts/ranker/feature_metadata.json
+

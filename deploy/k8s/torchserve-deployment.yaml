@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: torchserve
+  namespace: rec-engine
+  labels:
+    app: torchserve
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: torchserve
+  template:
+    metadata:
+      labels:
+        app: torchserve
+    spec:
+      containers:
+        - name: torchserve
+          image: pytorch/torchserve:0.10.0-cpu
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+              name: inference
+            - containerPort: 8081
+              name: management
+            - containerPort: 8082
+              name: metrics
+          env:
+            - name: TS_CONFIG_FILE
+              value: /home/model-server/config/config.properties
+            - name: TS_MODEL_CONFIG
+              value: /home/model-server/config/models.yaml
+          volumeMounts:
+            - name: torchserve-config
+              mountPath: /home/model-server/config
+            - name: model-store
+              mountPath: /models
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: 8085
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 8085
+            initialDelaySeconds: 30
+            periodSeconds: 10
+      volumes:
+        - name: torchserve-config
+          configMap:
+            name: torchserve-config
+        - name: model-store
+          persistentVolumeClaim:
+            claimName: torchserve-models
+

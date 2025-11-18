@@ -1,0 +1,27 @@
+kafka:
+  bootstrap_servers: localhost:9092
+  session_timeout_ms: 45000
+  topics:
+    clickstream: ecommerce.clickstream.v1
+    catalog: ecommerce.catalog.v1
+    user_profile: ecommerce.user_profile.v1
+
+spark:
+  app_name: rec-engine-ingestion
+  shuffle_partitions: 64
+  checkpoint_root: data/checkpoints
+  trigger_seconds: 1
+
+delta:
+  base_path: data/delta
+
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+  ttl_seconds: 3600
+
+feature_store:
+  redis_prefix: session_features
+  write_mode: update
+
